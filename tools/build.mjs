@@ -47,13 +47,16 @@ for (const [re, name] of [[LD, "JSON-LD"], [LD_EN, "ld-en"]]) {
   JSON.parse(m[1]); // зламаний JSON Google мовчки пропускає, тож збірка падає тут
 }
 
-// Нерозривні пробіли в українському тексті: після однолітерних слів і перед тире
+// Нерозривні пробіли: після однолітерних слів, перед тире, між числом і місяцем (дата не рветься на два рядки)
+const textOnly = (page, fn) => page.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<[^>]+>)/i).map(part => part.startsWith("<") ? part : fn(part)).join("");
 function nbspUa(page) {
-  return page.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<[^>]+>)/i).map(part => part.startsWith("<") ? part : part
+  return textOnly(page, t => t
     .replace(/(^|[\s(«])([ВвУуЗзІіЙйАаОо]) /g, "$1$2 ")
-    .replace(/ – /g, " – ")
-  ).join("");
+    .replace(/ ([–—]) /g, " $1 ")
+    .replace(/(\d) (січня|лютого|березня|квітня|травня|червня|липня|серпня|вересня|жовтня|листопада|грудня)/g, "$1 $2"));
 }
+const nbspEn = page => textOnly(page, t => t
+  .replace(/(\d) (January|February|March|April|May|June|July|August|September|October|November|December)/g, "$1 $2"));
 
 function email(page) {
   const addr = (process.env.CONTACT_EMAIL || "").trim();
@@ -65,7 +68,7 @@ function email(page) {
 const base = email(src).replaceAll("{{SITE}}", SITE);
 const uk = nbspUa(stripEn(base.replace(LD_EN, "")));
 const ldEn = base.match(LD_EN)[1];
-const en = stripEn(toEn(base).replace(LD_EN, "").replace(LD, () => `<script type="application/ld+json">${ldEn}</script>`));
+const en = nbspEn(stripEn(toEn(base).replace(LD_EN, "").replace(LD, () => `<script type="application/ld+json">${ldEn}</script>`)));
 if (!/<html lang="en"/.test(en)) throw new Error("en.html: <html lang> was not switched to en");
 if (/\{\{[A-Z]+\}\}/.test(uk + en)) throw new Error("a {{PLACEHOLDER}} was left in the pages");
 
