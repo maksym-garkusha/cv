@@ -57,7 +57,7 @@
   <div class="wrap hero__in">
     <div class="hero__text">
       <h1 id="name"><span data-en="Maksym">Максим</span> <span data-en="Harkusha">Гаркуша</span></h1>
-      <p class="hero__lede" data-en="I study political science and software engineering at the same time at Taras Shevchenko National University of Kyiv. I work with public-sector teams and write the code myself: C# tools for open data from DREAM, IATI and the energy regulator’s registries.">Вивчаю одночасно політологію та інженерію програмного забезпечення в КНУ імені Тараса Шевченка. Працюю з командами в держсекторі й сам пишу код: інструменти на C# для відкритих даних DREAM, IATI та реєстрів НКРЕКП.</p>
+      <p class="hero__lede" data-en="I study political science and software engineering at the same time at Taras Shevchenko National University of Kyiv. I work with public-sector teams and write the code myself: C# tools for open data from IATI and the energy regulator’s registries.">Вивчаю одночасно політологію та інженерію програмного забезпечення в КНУ імені Тараса Шевченка. Працюю з командами в держсекторі й сам пишу код: інструменти на C# для відкритих даних IATI та реєстрів НКРЕКП.</p>
       <ul class="now" aria-label="Зараз" data-en-aria-label="Current roles">
         <li><b data-en="Intern, Office of Digitalization">Стажування в Офісі цифровізації</b><span data-en="Ministry of Energy of Ukraine">Міністерство енергетики України</span></li>
         <li><b data-en="Manager">Менеджер</b><span>Gov4You</span></li>
@@ -211,30 +211,29 @@
     </div>
 
     <article class="feat">
-      <p class="feat__num"><b data-en="14,610">14&nbsp;610</b><span data-en="open recovery project cards checked in the 17&nbsp;November 2026 snapshot">відкритих карток проєктів відновлення перевірено у зрізі 17&nbsp;листопада 2026</span></p>
+      <p class="feat__num"><b>34</b><span data-en="donors with direct digitalization projects in Ukraine, IATI data as of 17&nbsp;November 2026">донори з прямими проєктами цифровізації в Україні, дані IATI на 17&nbsp;листопада 2026</span></p>
       <div class="feat__body">
-        <h3><a href="https://maksym-garkusha.github.io/dream-povnota/" rel="noopener" target="_blank" data-en="Completeness of DREAM project cards">Наповненість карток у DREAM</a></h3>
-        <p data-en="Checks which fields are filled in across the recovery project cards in DREAM and shows the gaps by region, sector and organization. The page updates daily; there is also a web service with an API and a Telegram bot that checks a card by its code.">Перевіряє, які поля заповнено в картках проєктів відновлення в DREAM, і показує прогалини за областями, секторами й організаціями. Сторінка оновлюється щодня, є вебсервіс з API й Telegram-бот, що перевіряє картку за кодом.</p>
-        <p class="tech" data-en="C#, .NET, API, Telegram bot">C#, .NET, API, Telegram-бот</p>
+        <h3><a href="https://maksym-garkusha.github.io/ukraine-digital-aid/" rel="noopener" target="_blank" data-en="Who funds Ukraine’s digitalization">Хто фінансує цифровізацію</a></h3>
+        <p data-en="Collects donor-funded digitalization projects in Ukraine from the international IATI registry: who funds them, through whom, how much and until when. It shows separately what is under way now and what ends within a year. The page is in Ukrainian and English and updates weekly.">Збирає з міжнародного реєстру IATI донорські проєкти з цифровізації України: хто фінансує, через кого, скільки і до коли. Окремо видно, що зараз у реалізації і що завершується найближчим роком. Сторінка українською й англійською, оновлення щотижня.</p>
+        <p class="tech">C#, .NET, IATI</p>
       </div>
     </article>
 
     <div class="pair">
       <article>
-        <h3><a href="https://maksym-garkusha.github.io/ukraine-digital-aid/" rel="noopener" target="_blank" data-en="Who funds Ukraine’s digitalization">Хто фінансує цифровізацію</a></h3>
-        <p data-en="Donor-funded digitalization projects in Ukraine from the IATI registry: donor, implementer, amount, dates. Searchable in two languages, updated weekly.">Донорські проєкти з цифровізації України з міжнародного реєстру IATI: донор, виконавець, сума, строки. Пошук двома мовами, оновлення щотижня.</p>
-        <p class="tech">C#, .NET, IATI</p>
-      </article>
-      <article>
         <h3><a href="https://maksym-garkusha.github.io/energoreestr/" rel="noopener" target="_blank" data-en="NEURC registries">Реєстри НКРЕКП</a></h3>
         <p data-en="Three open registries of the energy regulator merged into one database by company code: search, change history, an HTTP API and a report on the quality of the files themselves.">Три відкриті реєстри регулятора, зведені в одну базу за кодом ЄДРПОУ: пошук, історія змін, HTTP API й звіт про якість самих файлів.</p>
         <p class="tech">C#, ASP.NET Core, SQLite</p>
+      </article>
+      <article>
+        <h3><a href="https://github.com/maksym-garkusha/ua-codes" rel="noopener" target="_blank">UaCodes</a></h3>
+        <p data-en="A dependency-free .NET library that validates Ukrainian codes, checksums included: company and tax numbers, IBAN, EIC and KATOTTH.">Бібліотека .NET без залежностей, що перевіряє українські коди з контрольними розрядами: ЄДРПОУ, РНОКПП, IBAN, EIC і КАТОТТГ.</p>
+        <p class="tech">C#, .NET, xUnit</p>
       </article>
     </div>
 
     <ul class="minor">
       <li><h3><a href="https://pathscience.me" rel="noopener" target="_blank" data-en="Path of Science website">Сайт Path of Science</a></h3><p data-en="The bilingual site of a science community: announcements, an event timeline, photo galleries, an application form. Lighthouse score 100.">Двомовний сайт наукової спільноти: анонси, лінія подій, фотогалереї, форма заявки. 100&nbsp;балів Lighthouse.</p></li>
-      <li><h3><a href="https://github.com/maksym-garkusha/ua-codes" rel="noopener" target="_blank">UaCodes</a></h3><p data-en="A dependency-free .NET library that validates Ukrainian codes, checksums included: company and tax numbers, IBAN, EIC and KATOTTH.">Бібліотека .NET без залежностей, що перевіряє українські коди з контрольними розрядами: ЄДРПОУ, РНОКПП, IBAN, EIC і КАТОТТГ.</p></li>
       <li><h3 data-en="KNU timetable bot">Бот розкладу КНУ</h3><p data-en="A Telegram bot that keeps the class timetable and sends a reminder before each class. Private repository.">Telegram-бот, який веде розклад пар і нагадує про кожне заняття. Приватний репозиторій.</p></li>
     </ul>
     <p class="more"><a href="https://github.com/maksym-garkusha" rel="noopener" target="_blank" data-en="All public code on GitHub">Увесь відкритий код на GitHub</a></p>
