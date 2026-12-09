@@ -1,23 +1,8 @@
 {
   "name": "cv",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "description": "Maksym Harkusha's CV site",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/maksym-garkusha/cv.git"
-  },
-  "keywords": [],
-  "author": "Maksym Harkusha",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/maksym-garkusha/cv/issues"
-  },
-  "homepage": "https://github.com/maksym-garkusha/cv#readme",
-  "dependencies": {
-    "@vercel/analytics": "^2.0.1"
+    "build": "node tools/build.mjs"
   }
 }
