@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<!-- Картинка для прев’ю посилання 1200×630. Рендерить tools/render-og.mjs: og.jpg (UA) і og-en.jpg (?en) -->
+<link rel="stylesheet" href="/style.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  .og { display: grid; grid-template-columns: 1fr 340px; gap: 56px; align-items: center; height: 630px; padding: 0 80px 0 88px; box-sizing: border-box; }
+  .og h1 { font-size: 92px; line-height: 0.98; margin: 0 0 28px; }
+  .og .sub { font-size: 26px; color: var(--muted); line-height: 1.35; margin-bottom: 34px; }
+  .og ul { border-top: 1px solid var(--line); }
+  .og li { font-size: 22px; padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 24px; }
+  .og li b { font-weight: 600; }
+  .og li span { color: var(--muted); }
+  .og .badge { width: 300px; margin: 0; padding-top: 0; justify-self: center; }
+  .og .badge__strap { top: -420px; height: 426px; }
+  .og .badge__clip { top: -6px; }
+  .og .badge__card { transform-origin: 50% -60px; }
+</style>
+</head>
+<body>
+<div class="og">
+  <div>
+    <h1 id="n">Максим<br>Гаркуша</h1>
+    <p class="sub" id="s">Політологія × Інженерія програмного забезпечення<br>КНУ імені Тараса Шевченка</p>
+    <ul id="r">
+      <li><b>Стажування в Офісі цифровізації</b><span>Міненерго</span></li>
+      <li><b>Менеджер</b><span>Gov4You</span></li>
+      <li><b>Радник</b><span>Path of Science</span></li>
+    </ul>
+  </div>
+  <div class="badge">
+    <div class="badge__strap"><span>KYIV · UKRAINE · KYIV · UKRAINE · KYIV · UKRAINE · KYIV · UKRAINE · KYIV · UKRAINE ·</span></div>
+    <div class="badge__clip"></div>
+    <div class="badge__card">
+      <div class="badge__band"><span>KYIV</span><span>2026</span></div>
+      <picture><img src="/img/me/maksym-harkusha-720.jpg" width="720" height="720" alt=""></picture>
+      <p class="badge__name" id="bn">Максим Гаркуша</p>
+      <p class="badge__role" id="br">Політологія × Інженерія ПЗ</p>
+      <p class="badge__mrz">P&lt;UKRHARKUSHA&lt;&lt;MAKSYM&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>KNU&lt;&lt;POLSCI&lt;&lt;SOFTENG&lt;&lt;&lt;KYIV&lt;&lt;</p>
+    </div>
+  </div>
+</div>
+<script>
+if (location.search.includes("en")) {
+  document.documentElement.lang = "en";
+  n.innerHTML = "Maksym<br>Harkusha";
+  s.innerHTML = "Political Science × Software Engineering<br>Taras Shevchenko National University of Kyiv";
+  r.innerHTML = "<li><b>Intern, Office of Digitalization</b><span>Ministry of Energy</span></li><li><b>Manager</b><span>Gov4You</span></li><li><b>Advisor</b><span>Path of Science</span></li>";
+  bn.textContent = "Maksym Harkusha";
+  br.textContent = "Political Science × Software Engineering";
+}
+</script>
+</body>
+</html>
