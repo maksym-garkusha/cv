@@ -312,7 +312,7 @@ a.chip--link:hover { color: #d7e4ff; border-color: #d7e4ff; }
   background: linear-gradient(180deg, rgba(77,125,255,.12), rgba(160,107,255,.08));
   border: 1px solid var(--line); border-radius: 26px;
 }
-.contact h2 { font-family: "Unbounded", sans-serif; font-size: clamp(1.3rem, 4.5vw, 1.8rem); margin-bottom: 10px; }
+.contact h2 { font-family: "Unbounded", sans-serif; font-size: clamp(1.3rem, 4.5vw, 1.8rem); margin-bottom: 22px; }
 .contact p { color: var(--muted); margin-bottom: 22px; }
 .contact__actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .contact__note { margin-top: 16px; margin-bottom: 0 !important; font-size: 14px; }
