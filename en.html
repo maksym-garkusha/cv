@@ -23,6 +23,23 @@
   <link rel="icon" href="data:,">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="style.css">
+  <script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  // Не рахувати в аналітиці власника (позначка ставиться один раз через ?ne-rakhuvaty, знімається через ?rakhuvaty)
+  // і автоматичні перевірки сайту (headless-браузери, Lighthouse).
+  (function () {
+    try {
+      var q = location.search;
+      if (/[?&]ne-rakhuvaty\b/.test(q)) localStorage.setItem('va-disable', '1');
+      else if (/[?&]rakhuvaty\b/.test(q)) localStorage.removeItem('va-disable');
+    } catch (e) {}
+  })();
+  window.va('beforeSend', function (event) {
+    try { if (localStorage.getItem('va-disable')) return null; } catch (e) {}
+    if (navigator.webdriver || /HeadlessChrome|Lighthouse|PhantomJS/i.test(navigator.userAgent)) return null;
+    return event;
+  });
+  </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
